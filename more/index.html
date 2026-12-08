@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chai Duo — Senior Algorithm Engineer</title>
+<meta name="description" content="Chai Duo (柴铎) is a Senior Algorithm Engineer at Tencent, working on AI search for Yuanbao (腾讯元宝). Previously at Baidu, Shannon.AI and 360 Search." />
+<meta name="author" content="Chai Duo" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+<link rel="canonical" href="https://gladuo.com/more/" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="gladuo.com" />
+<meta property="og:title" content="Chai Duo — Senior Algorithm Engineer" />
+<meta property="og:description" content="Senior Algorithm Engineer at Tencent, working on AI search for Yuanbao. Previously Baidu, Shannon.AI and 360 Search." />
+<meta property="og:url" content="https://gladuo.com/more/" />
+<meta property="og:image" content="https://gladuo.com/assets/img/me.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta property="profile:first_name" content="Duo" />
+<meta property="profile:last_name" content="Chai" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Chai Duo — Senior Algorithm Engineer" />
+<meta name="twitter:description" content="Senior Algorithm Engineer at Tencent, working on AI search for Yuanbao." />
+<meta name="twitter:image" content="https://gladuo.com/assets/img/me.jpg" />
+
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "Person",
+	"name": "Chai Duo",
+	"alternateName": ["柴铎", "gladuo"],
+	"url": "https://gladuo.com/more/",
+	"image": "https://gladuo.com/assets/img/me.jpg",
+	"email": "mailto:me@gladuo.com",
+	"jobTitle": "Senior Algorithm Engineer",
+	"worksFor": { "@type": "Organization", "name": "Tencent" },
+	"alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Science and Technology Beijing" },
+	"knowsAbout": ["Large Language Models", "Information Retrieval", "Search Agents"],
+	"sameAs": [
+		"https://twitter.com/realgladuo",
+		"https://github.com/gladuo",
+		"https://www.linkedin.com/in/duo-chai/",
+		"https://scholar.google.com/citations?user=5mrPuvIAAAAJ"
+	]
+}
+</script>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/newsreader-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/* Self-hosted fonts: no third-party request, no render-blocking stylesheet. */
+@font-face {
+	font-family: "Schibsted Grotesk";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Newsreader";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("fonts/newsreader-400-latin.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Newsreader";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("fonts/newsreader-400-italic-latin.woff2") format("woff2");
+}
+
+:root {
+	color-scheme: light dark;
+	--paper: #fcfcfb;
+	--card: #ffffff;
+	--ink: #17181c;
+	--ink-2: #44474e;
+	--muted: #6f737b;
+	--hair: #e4e3df;
+	--hair-2: #efeeea;
+	--accent: #a333c8;
+	--accent-soft: #f7ecfa;
+	--shadow: 0 14px 34px -12px rgba(23, 24, 28, 0.16);
+	--ui: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+	--serif: "Newsreader", Georgia, serif;
+}
+
+/* Follow the OS setting; the page keeps its shape, only the palette flips. */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #101114;
+		--card: #17191d;
+		--ink: #eceef1;
+		--ink-2: #b6bac2;
+		--muted: #8a8f99;
+		--hair: #2a2e35;
+		--hair-2: #21242a;
+		--accent: #d68be8;
+		--accent-soft: #2a1d2e;
+		--shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+	}
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--ui);
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+.top {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	padding: 22px 0 18px;
+}
+.brand {
+	font-weight: 600;
+	font-size: 1.05rem;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+}
+.brand span { color: var(--accent); }
+.top nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a {
+	font-size: 0.9rem;
+	color: var(--muted);
+	text-decoration: none;
+	transition: color 0.15s;
+}
+.top nav a:hover { color: var(--ink); }
+.top nav a[aria-current] { color: var(--ink); font-weight: 500; }
+
+/* The query bar stays pinned while you read the results, like a real SERP. */
+.search {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	padding: 14px 0 12px;
+	margin: 0 -28px;
+	padding-left: 28px;
+	padding-right: 28px;
+	background: var(--paper);
+}
+.search::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 22px;
+	transform: translateY(-100%);
+	background: linear-gradient(to top, var(--paper), transparent);
+	pointer-events: none;
+}
+.search form {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border: 1px solid var(--hair);
+	border-radius: 999px;
+	padding: 12px 20px;
+	background: var(--card);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search form:focus-within {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.search svg { flex: none; color: var(--muted); }
+.search input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	font: inherit;
+	font-size: 1.05rem;
+	color: var(--ink);
+}
+.search input::placeholder { color: #a4a7ad; }
+.search kbd {
+	font: inherit;
+	font-size: 0.75rem;
+	color: var(--muted);
+	border: 1px solid var(--hair);
+	border-radius: 5px;
+	padding: 2px 7px;
+}
+
+/* ---------- autocomplete dropdown ---------- */
+.sugg {
+	position: absolute;
+	z-index: 20;
+	left: 28px;
+	right: 28px;
+	top: calc(100% - 8px);
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+	background: var(--card);
+	border: 1px solid var(--hair);
+	border-radius: 14px;
+	box-shadow: var(--shadow);
+	display: none;
+}
+.sugg.open { display: block; }
+.sugg li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 12px;
+	border-radius: 9px;
+	font-size: 0.95rem;
+	color: var(--ink-2);
+	cursor: pointer;
+}
+.sugg li:hover,
+.sugg li[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); }
+.sugg .ico { flex: none; color: var(--muted); display: grid; place-items: center; }
+.sugg .tail {
+	margin-left: auto;
+	font-size: 0.74rem;
+	color: var(--muted);
+	white-space: nowrap;
+}
+.sugg mark { background: none; color: var(--accent); font-weight: 600; }
+
+/* ---------- citation chips scroll to their result ---------- */
+.cites a { cursor: pointer; }
+.results li { scroll-margin-top: 96px; border-radius: 10px; }
+.results li.flash { animation: flash 1.4s ease; }
+@keyframes flash {
+	0%, 30% { background: var(--accent-soft); }
+	100% { background: transparent; }
+}
+
+/* ---------- related searches ---------- */
+.related { padding: 34px 0 0; }
+.related h2 {
+	margin: 0 0 14px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.related ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px 32px;
+}
+.related button {
+	all: unset;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 9px 0;
+	font-size: 0.95rem;
+	color: var(--ink-2);
+	border-bottom: 1px solid var(--hair-2);
+	transition: color 0.15s;
+}
+.related button:hover { color: var(--accent); }
+.related .ico { color: var(--muted); flex: none; }
+
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 26px;
+	padding: 6px 0 0;
+	font-size: 0.82rem;
+	color: var(--muted);
+}
+.tabs { display: flex; gap: 24px; }
+.tabs button {
+	all: unset;
+	cursor: pointer;
+	padding: 8px 0 10px;
+	border-bottom: 2px solid transparent;
+	color: var(--muted);
+	transition: color 0.15s, border-color 0.15s;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] {
+	color: var(--ink);
+	font-weight: 500;
+	border-bottom-color: var(--accent);
+}
+
+.cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 56px;
+	align-items: start;
+	padding: 26px 0 80px;
+}
+
+.aio {
+	border: 1px solid var(--hair);
+	border-radius: 14px;
+	background: var(--card);
+	padding: 20px 22px 18px;
+	margin-bottom: 30px;
+}
+.aio-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.spark { width: 15px; height: 15px; }
+.aio p {
+	margin: 12px 0 0;
+	font-family: var(--serif);
+	font-size: 1.14rem;
+	line-height: 1.62;
+	color: var(--ink);
+	min-height: 3.3em;
+}
+.aio p i { color: var(--ink-2); }
+.aio.done p { min-height: 0; }
+.caret {
+	display: inline-block;
+	width: 2px;
+	height: 1em;
+	margin-left: 2px;
+	background: var(--accent);
+	vertical-align: -0.12em;
+	animation: blink 1s steps(1) infinite;
+}
+.aio.done .caret { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.cites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cites a {
+	font-size: 0.76rem;
+	color: var(--muted);
+	text-decoration: none;
+	border: 1px solid var(--hair);
+	border-radius: 999px;
+	padding: 3px 10px;
+	transition: color 0.15s, border-color 0.15s;
+}
+.cites a:hover { color: var(--accent); border-color: var(--accent); }
+
+.results { list-style: none; margin: 0; padding: 0; }
+.results li {
+	padding: 20px 0;
+	border-top: 1px solid var(--hair-2);
+}
+.results li:first-child { border-top: 0; padding-top: 4px; }
+.results li[hidden] { display: none; }
+.r-head { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
+.dot {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--hair-2);
+	color: var(--ink-2);
+	display: grid;
+	place-items: center;
+	font-size: 0.7rem;
+	font-weight: 600;
+}
+/* real favicons sit on the page, not on a grey disc */
+.dot.has-icon { background: none; }
+.dot img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.r-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-url b { color: var(--ink-2); font-weight: 500; }
+.r-title {
+	margin: 7px 0 5px;
+	font-size: 1.18rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+}
+.r-title a { color: var(--ink); text-decoration: none; transition: color 0.15s; }
+.r-title a:hover { color: var(--accent); }
+.r-snippet { margin: 0; color: var(--ink-2); font-size: 0.95rem; max-width: 60ch; }
+.r-snippet a {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: var(--hair);
+	text-underline-offset: 3px;
+	transition: color 0.15s, text-decoration-color 0.15s;
+}
+.r-snippet a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.r-snippet .authors { color: var(--muted); }
+.r-snippet .authors b { color: var(--ink); font-weight: 500; }
+.r-snippet mark, mark.hit {
+	background: var(--accent-soft);
+	color: inherit;
+	border-radius: 3px;
+	padding: 0 2px;
+}
+.r-when {
+	float: right;
+	font-size: 0.78rem;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+.empty { padding: 40px 0; color: var(--muted); }
+.empty b { color: var(--ink); font-weight: 500; }
+
+.kp {
+	border: 1px solid var(--hair);
+	border-radius: 14px;
+	background: var(--card);
+	padding: 20px;
+	position: sticky;
+	top: 24px;
+}
+.kp-top { display: flex; gap: 16px; align-items: center; }
+.kp img {
+	width: 84px;
+	height: 112px;
+	object-fit: cover;
+	border-radius: 8px;
+	flex: none;
+}
+.kp h1 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+.kp .cn { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+.kp .role { margin-top: 8px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.45; }
+.kp dl { margin: 18px 0 0; border-top: 1px solid var(--hair-2); }
+.kp div.row {
+	display: grid;
+	grid-template-columns: 88px 1fr;
+	gap: 10px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--hair-2);
+	font-size: 0.86rem;
+}
+.kp dt { color: var(--muted); }
+/* keep a company + product pair on one line */
+.kp .nb { white-space: nowrap; }
+.kp dd { margin: 0; color: var(--ink); }
+.kp dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
+.kp dd a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.kp .social { display: flex; gap: 14px; margin-top: 16px; font-size: 1.05rem; }
+.kp .social a { color: var(--ink-2); transition: color 0.15s, transform 0.15s; }
+.kp .social a:hover { color: var(--accent); transform: translateY(-1px); }
+.kp .social svg { display: block; }
+.kp .resume {
+	display: block;
+	margin-top: 18px;
+	text-align: center;
+	text-decoration: none;
+	font-size: 0.88rem;
+	font-weight: 500;
+	color: var(--accent);
+	border: 1px solid var(--accent);
+	border-radius: 8px;
+	padding: 9px 0;
+	transition: background 0.15s, color 0.15s;
+}
+.kp .resume:hover { background: var(--accent); color: #fff; }
+
+footer {
+	border-top: 1px solid var(--hair-2);
+	padding: 22px 0 60px;
+	font-size: 0.8rem;
+	color: var(--muted);
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+footer button {
+	all: unset;
+	cursor: pointer;
+	color: var(--accent);
+}
+footer button:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+	/* minmax(0, 1fr) not 1fr: otherwise the horizontally scrolling citation
+	   row below widens the grid track and overflows the viewport. */
+	.cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.search kbd { display: none; }
+
+	/* Identity first: the knowledge panel moves above the results, and
+	   drops the dl — every row in it already appears as a result below. */
+	.kp { position: static; order: -1; padding: 16px 18px; }
+	.kp dl { display: none; }
+	.kp-top { gap: 14px; }
+	.kp img { width: 64px; height: 85px; }
+	.kp h1 { font-size: 1.2rem; }
+	.kp .role { margin-top: 4px; font-size: 0.86rem; }
+	.kp .social { margin-top: 14px; gap: 16px; }
+	.kp .resume { margin-top: 14px; padding: 8px 0; }
+	.aio { margin-bottom: 22px; }
+
+	/* Citations scroll sideways instead of stacking four rows tall */
+	.cites {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin: 14px -18px 0;
+		padding: 0 18px 4px;
+		scrollbar-width: none;
+	}
+	.cites::-webkit-scrollbar { display: none; }
+	.cites a { flex: none; }
+
+	/* a pinned query bar costs too much of a small viewport */
+	.search { position: static; margin: 0; padding: 6px 0 14px; }
+	.search::before { display: none; }
+	.sugg { left: 0; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	* { animation: none !important; transition: none !important; }
+}
+dialog#wechat {
+	border: 1px solid var(--hair);
+	border-radius: 14px;
+	padding: 0;
+	max-width: min(88vw, 300px);
+	background: var(--card);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+	cursor: pointer;
+}
+
+dialog#wechat::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+dialog#wechat img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 13px 13px 0 0;
+}
+
+dialog#wechat p {
+	margin: 0;
+	padding: 11px 16px 14px;
+	font-size: 0.82rem;
+	color: var(--muted);
+	text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+	<header class="top">
+		<a class="brand" href="/">gladuo<span>.</span></a>
+		<nav aria-label="Primary">
+			<a href="/">Home</a>
+			<a href="https://tech.gladuo.com/" target="_blank" rel="noopener">Blog</a>
+			<a href="/more/" aria-current="page">More</a>
+		</nav>
+	</header>
+
+	<div class="search">
+		<form role="search" onsubmit="return false">
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+			<input id="q" type="search" value="Chai Duo" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-activedescendant="" aria-label="Search this page" />
+			<kbd>/</kbd>
+		</form>
+		<ul class="sugg" id="sugg" role="listbox" aria-label="Search suggestions"></ul>
+		<div class="meta">
+			<span id="count" aria-live="polite">12 results (0.02 seconds)</span>
+			<div class="tabs" role="group" aria-label="Filter results">
+				<button data-tab="all" aria-pressed="true">All</button>
+				<button data-tab="work" aria-pressed="false">Work</button>
+				<button data-tab="edu" aria-pressed="false">Education</button>
+				<button data-tab="research" aria-pressed="false">Research</button>
+				<button data-tab="else" aria-pressed="false">Elsewhere</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="cols">
+		<main>
+			<section class="aio" id="aio" aria-label="AI overview">
+				<div class="aio-head">
+					<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".55"/></svg>
+					AI overview
+				</div>
+				<p id="aiotext">Chai Duo is a <i>Senior Algorithm Engineer at Tencent</i>, where he works on AI search for Yuanbao. Before that he spent three and a half years on web search at Baidu, and earlier built the first version of 360 Translator.</p>
+				<div class="cites" id="cites">
+					<a href="#r0" data-target="r0">1 · Senior Algorithm Engineer</a>
+					<a href="#r1" data-target="r1">2 · Senior Software Engineer</a>
+					<a href="#r2" data-target="r2">3 · Research &amp; Development Engineer</a>
+					<a href="#r3" data-target="r3">4 · Machine Learning Engineer</a>
+				</div>
+			</section>
+
+			<ul class="results" id="results">
+				<li id="r0" data-tab="work" data-keys="tencent yuanbao 元宝 腾讯 ai search llm agent">
+					<span class="r-when">2024 — now</span>
+					<div class="r-head"><span class="dot has-icon"><img src="icons/yuanbao.ico" alt="" width="22" height="22"></span><span class="r-url"><b>Tencent</b> · yuanbao.tencent.com</span></div>
+					<h2 class="r-title"><a href="https://yuanbao.tencent.com/" target="_blank" rel="noopener">Senior Algorithm Engineer — AI search for Yuanbao</a></h2>
+					<p class="r-snippet">Currently working on AI search for Yuanbao (<span lang="zh-Hans">腾讯元宝</span>). Large language models, search agents, retrieval.</p>
+				</li>
+				<li id="r1" data-tab="work" data-keys="baidu 百度 web search top 1 result">
+					<span class="r-when">2020 — 2024</span>
+					<div class="r-head"><span class="dot has-icon"><img src="icons/baidu.ico" alt="" width="22" height="22"></span><span class="r-url"><b>Baidu</b> · baidu.com</span></div>
+					<h2 class="r-title"><a href="https://www.baidu.com/" target="_blank" rel="noopener">Senior Software Engineer — web search, the Top 1 result</a></h2>
+					<p class="r-snippet">Three and a half years on web search, focused on the answer that sits at the top of the result page.</p>
+				</li>
+				<li id="r2" data-tab="work" data-keys="shannon shannon.ai search kbqa knowledge base qa nlp finance jiwei li 李纪为">
+					<span class="r-when">2018 — 2020</span>
+					<div class="r-head"><span class="dot has-icon"><img src="icons/shannonyun.ico" alt="" width="22" height="22"></span><span class="r-url"><b>Shannon.AI</b> · shannonai.com</span></div>
+					<h2 class="r-title"><a href="http://www.shannonai.com/" target="_blank" rel="noopener">Research &amp; Development Engineer — search and KBQA</a></h2>
+					<p class="r-snippet">Worked with <a href="https://cs.stanford.edu/~bdlijiwei/" target="_blank" rel="noopener">Dr. Jiwei Li</a> on search and knowledge-base question answering, from February 2018 to October 2020.</p>
+				</li>
+				<li id="r3" data-tab="work" data-keys="360 search so.com translator translation fanyi">
+					<span class="r-when">before 2018</span>
+					<div class="r-head"><span class="dot has-icon"><img src="icons/so360.ico" alt="" width="22" height="22"></span><span class="r-url"><b>360 Search Lab</b> · fanyi.so.com</span></div>
+					<h2 class="r-title"><a href="https://fanyi.so.com" target="_blank" rel="noopener">Machine Learning Engineer — machine translation</a></h2>
+					<p class="r-snippet">Built the first version of 360 Translator on my own.</p>
+				</li>
+				<li id="r4" data-tab="work" data-keys="emotibot 竹间 intern chatbot nlp">
+					<span class="r-when">internship</span>
+					<div class="r-head"><span class="dot">E</span><span class="r-url"><b>Emotibot</b> · emotibot.com</span></div>
+					<h2 class="r-title"><a href="https://www.emotibot.com/" target="_blank" rel="noopener">Algorithm engineer intern</a></h2>
+					<p class="r-snippet">Internship at Emotibot (竹间智能), a conversational AI company.</p>
+				</li>
+				<li id="r5" data-tab="work" data-keys="jisuanke 计蒜客 intern coding education">
+					<span class="r-when">internship</span>
+					<div class="r-head"><span class="dot has-icon"><img src="icons/jisuanke.ico" alt="" width="22" height="22"></span><span class="r-url"><b>Jisuanke</b> · jisuanke.com</span></div>
+					<h2 class="r-title"><a href="https://www.jisuanke.com/" target="_blank" rel="noopener">Algorithm engineer intern</a></h2>
+					<p class="r-snippet">Internship at Jisuanke (计蒜客), an online programming education platform.</p>
+				</li>
+				<li id="r6" data-tab="edu" data-keys="ustb beijing university micl icpc letters acm 北科">
+					<span class="r-when">undergrad</span>
+					<div class="r-head"><span class="dot has-icon"><picture><source srcset="icons/ustb-white.png" media="(prefers-color-scheme: dark)"><img src="icons/ustb.png" alt="" width="22" height="22"></picture></span><span class="r-url"><b>USTB</b> · ustb.edu.cn</span></div>
+					<h2 class="r-title"><a href="https://www.ustb.edu.cn/" target="_blank" rel="noopener">University of Science and Technology Beijing</a></h2>
+					<p class="r-snippet">Research assistant at MICL, vice president of the Source Tech Association, and a member of LETTers — our ACM-ICPC team.</p>
+				</li>
+				<li id="r7" data-tab="research" data-keys="paper publication research entity relation extraction multi-turn question answering acl 2019 li yin sun zhou">
+					<span class="r-when">ACL 2019</span>
+					<div class="r-head"><span class="dot">P</span><span class="r-url"><b>arXiv</b> · 1905.05529</span></div>
+					<h2 class="r-title"><a href="https://arxiv.org/abs/1905.05529" target="_blank" rel="noopener">Entity-Relation Extraction as Multi-Turn Question Answering</a></h2>
+					<p class="r-snippet"><span class="authors">Xiaoya Li, Fan Yin, Zequn Sun, Xi Li, A Yuan, <b>Duo Chai</b>, Ming Zhou, Jiwei Li</span> — reframes entity-relation extraction as multi-turn QA, setting a new state of the art on ACE04, ACE05 and CoNLL04.</p>
+				</li>
+				<li id="r8" data-tab="research" data-keys="paper publication research innohar human activity recognition ieee access 2019 xu he zhang duan">
+					<span class="r-when">IEEE Access 2019</span>
+					<div class="r-head"><span class="dot">P</span><span class="r-url"><b>IEEE Access</b> · vol. 7, 9893–9902</span></div>
+					<h2 class="r-title"><a href="https://ieeexplore.ieee.org/document/8598871/" target="_blank" rel="noopener">InnoHAR: A Deep Neural Network for Complex Human Activity Recognition</a></h2>
+					<p class="r-snippet"><span class="authors">Cheng Xu, <b>Duo Chai</b>, Jie He, Xiaotong Zhang, Shihong Duan</span> — an inception + recurrent network that takes multi-channel sensor waveforms end to end.</p>
+				</li>
+				<li id="r9" data-tab="research" data-keys="paper publication research description text classification reinforcement learning icml 2020 wu han fei">
+					<span class="r-when">ICML 2020</span>
+					<div class="r-head"><span class="dot">P</span><span class="r-url"><b>arXiv</b> · 2002.03067</span></div>
+					<h2 class="r-title"><a href="https://arxiv.org/abs/2002.03067" target="_blank" rel="noopener">Description Based Text Classification with Reinforcement Learning</a></h2>
+					<p class="r-snippet"><span class="authors"><b>Duo Chai</b>, Wei Wu, Qinghong Han, Fei Wu, Jiwei Li</span> — gives every label an explicit description, by template, extraction or generation.</p>
+				</li>
+				<li id="r10" data-tab="else" data-keys="a cappella acapella music singing hobby">
+					<span class="r-when">off duty</span>
+					<div class="r-head"><span class="dot">♪</span><span class="r-url"><b>gladuo.com</b> › off-duty</span></div>
+					<h2 class="r-title"><a href="https://en.wikipedia.org/wiki/A_cappella" target="_blank" rel="noopener">A cappella</a></h2>
+					<p class="r-snippet">I enjoy listening to a cappella — tell me if you find a great show.</p>
+				</li>
+			</ul>
+			<p class="empty" id="empty" hidden></p>
+
+			<nav class="related" aria-label="Related searches">
+				<h2>Related searches</h2>
+				<ul id="related">
+					<li><button type="button" data-q="ai search"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>ai search<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+					<li><button type="button" data-q="top 1 result"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>top 1 result<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+					<li><button type="button" data-q="kbqa"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>kbqa<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+					<li><button type="button" data-q="360 translator"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>360 translator<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+					<li><button type="button" data-q="icpc"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>icpc<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+					<li><button type="button" data-q="a cappella"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>a cappella<span class="ico" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></li>
+				</ul>
+			</nav>
+		</main>
+
+		<aside class="kp" aria-label="About Chai Duo">
+			<div class="kp-top">
+				<img src="../assets/img/me.jpg" alt="Portrait of Chai Duo" width="450" height="597" />
+				<div>
+					<h1>Chai Duo</h1>
+					<div class="cn" lang="zh-Hans">柴铎</div>
+					<div class="role">Senior Algorithm Engineer at Tencent</div>
+				</div>
+			</div>
+			<dl>
+				<div class="row"><dt>Now</dt><dd>AI search for <span class="nb"><a href="https://www.tencent.com/" target="_blank" rel="noopener">Tencent</a> <a href="https://yuanbao.tencent.com/" target="_blank" rel="noopener">Yuanbao</a></span></dd></div>
+				<div class="row"><dt>Previously</dt><dd>Baidu, Shannon.AI, 360 Search</dd></div>
+				<div class="row"><dt>Education</dt><dd><a href="https://www.ustb.edu.cn/" target="_blank" rel="noopener">USTB</a></dd></div>
+				<div class="row"><dt>Interests</dt><dd>LLM · IR · Search Agents</dd></div>
+			</dl>
+			<div class="social">
+<a href="../assets/img/wechat.jpeg" id="wechat-link" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="WeChat QR code" title="WeChat"><svg viewBox="0 -1536 2048 1792" style="height:1em;width:1.1429em" aria-hidden="true"><path fill="currentColor" d="M489 -1166Q446 -1166 413.0 -1140.5Q380 -1115 380 -1075Q380 -1036 413.0 -1010.5Q446 -985 489 -985Q530 -985 555.0 -1009.5Q580 -1034 580.0 -1075.0Q580 -1116 555.0 -1141.0Q530 -1166 489 -1166ZM1323 -568Q1323 -596 1297.5 -618.0Q1272 -640 1232 -640Q1205 -640 1182.5 -617.5Q1160 -595 1160 -568Q1160 -540 1182.5 -517.5Q1205 -495 1232 -495Q1272 -495 1297.5 -517.0Q1323 -539 1323 -568ZM997 -1166Q954 -1166 921.0 -1140.5Q888 -1115 888 -1075Q888 -1036 921.0 -1010.5Q954 -985 997 -985Q1038 -985 1062.5 -1009.5Q1087 -1034 1087.0 -1075.0Q1087 -1116 1062.5 -1141.0Q1038 -1166 997 -1166ZM1722 -568Q1722 -596 1696.0 -618.0Q1670 -640 1631 -640Q1604 -640 1581.5 -617.5Q1559 -595 1559 -568Q1559 -540 1581.5 -517.5Q1604 -495 1631 -495Q1670 -495 1696.0 -517.0Q1722 -539 1722 -568ZM1456 -965Q1425 -969 1386 -969Q1217 -969 1075.0 -892.0Q933 -815 851.5 -683.5Q770 -552 770 -396Q770 -318 793 -244Q758 -241 725 -241Q699 -241 675.0 -242.5Q651 -244 620.0 -249.0Q589 -254 575.5 -256.0Q562 -258 521.0 -266.5Q480 -275 471 -277L218 -150L290 -368Q0 -571 0 -858Q0 -1027 97.5 -1169.0Q195 -1311 361.5 -1392.5Q528 -1474 725 -1474Q901 -1474 1057.5 -1408.0Q1214 -1342 1319.5 -1225.5Q1425 -1109 1456 -965ZM2048 -404Q2048 -287 1979.5 -180.5Q1911 -74 1794 13L1849 194L1650 85Q1500 122 1432 122Q1263 122 1121.0 51.5Q979 -19 897.5 -140.0Q816 -261 816.0 -404.0Q816 -547 897.5 -668.0Q979 -789 1121.0 -859.5Q1263 -930 1432 -930Q1593 -930 1735.0 -859.5Q1877 -789 1962.5 -667.5Q2048 -546 2048 -404Z"/></svg></a>
+				<a href="https://twitter.com/realgladuo" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><svg viewBox="0 -1536 1664 1792" style="height:1em;width:0.9286em" aria-hidden="true"><path fill="currentColor" d="M1620 -1128Q1553 -1030 1458 -961Q1459 -947 1459 -919Q1459 -789 1421.0 -659.5Q1383 -530 1305.5 -411.0Q1228 -292 1121.0 -200.5Q1014 -109 863.0 -54.5Q712 0 540 0Q269 0 44 -145Q79 -141 122 -141Q347 -141 523 -279Q418 -281 335.0 -343.5Q252 -406 221 -503Q254 -498 282 -498Q325 -498 367 -509Q255 -532 181.5 -620.5Q108 -709 108 -826V-830Q176 -792 254 -789Q188 -833 149.0 -904.0Q110 -975 110 -1058Q110 -1146 154 -1221Q275 -1072 448.5 -982.5Q622 -893 820 -883Q812 -921 812 -957Q812 -1091 906.5 -1185.5Q1001 -1280 1135 -1280Q1275 -1280 1371 -1178Q1480 -1199 1576 -1256Q1539 -1141 1434 -1078Q1527 -1088 1620 -1128Z"/></svg></a>
+				<a href="https://github.com/gladuo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 -1536 1536 1792" style="height:1em;width:0.8571em" aria-hidden="true"><path fill="currentColor" d="M1536 -640Q1536 -389 1389.5 -188.5Q1243 12 1011 89Q984 94 971.0 82.0Q958 70 958 52Q958 49 958.5 -24.5Q959 -98 959 -159Q959 -256 907 -301Q964 -307 1009.5 -319.0Q1055 -331 1103.5 -358.0Q1152 -385 1184.5 -424.5Q1217 -464 1237.5 -529.5Q1258 -595 1258 -680Q1258 -799 1179 -886Q1216 -977 1171 -1090Q1143 -1099 1090.0 -1079.0Q1037 -1059 998 -1035L960 -1011Q867 -1037 768.0 -1037.0Q669 -1037 576 -1011Q560 -1022 533.5 -1038.0Q507 -1054 450.0 -1076.5Q393 -1099 365 -1090Q320 -977 357 -886Q278 -799 278 -680Q278 -595 298.5 -530.0Q319 -465 351.0 -425.0Q383 -385 431.5 -358.0Q480 -331 525.5 -319.0Q571 -307 628 -301Q589 -265 579 -198Q558 -188 534.0 -183.0Q510 -178 477.0 -178.0Q444 -178 411.5 -199.5Q379 -221 356 -262Q337 -294 307.5 -314.0Q278 -334 258 -338L238 -341Q217 -341 209.0 -336.5Q201 -332 204.0 -325.0Q207 -318 213.0 -311.0Q219 -304 226 -299L233 -294Q255 -284 276.5 -256.0Q298 -228 308 -205L318 -182Q331 -144 362.0 -120.5Q393 -97 429.0 -90.5Q465 -84 498.5 -83.5Q532 -83 554 -87L577 -91Q577 -53 577.5 -2.5Q578 48 578 52Q578 70 565.0 82.0Q552 94 525 89Q293 12 146.5 -188.5Q0 -389 0 -640Q0 -849 103.0 -1025.5Q206 -1202 382.5 -1305.0Q559 -1408 768.0 -1408.0Q977 -1408 1153.5 -1305.0Q1330 -1202 1433.0 -1025.5Q1536 -849 1536 -640ZM291 -305Q294 -312 284 -317Q274 -320 271 -315Q268 -308 278 -303Q287 -297 291 -305ZM322 -271Q329 -276 320 -287Q310 -296 304 -290Q297 -285 306 -274Q316 -264 322 -271ZM352 -226Q361 -233 352 -245Q344 -258 335 -251Q326 -246 335.0 -233.0Q344 -220 352 -226ZM394 -184Q402 -192 390 -203Q378 -215 370 -206Q361 -198 374 -187Q386 -175 394 -184ZM451 -159Q454 -170 438 -175Q423 -179 419.0 -168.0Q415 -157 432 -153Q447 -147 451 -159ZM514 -154Q514 -167 497 -165Q481 -165 481 -154Q481 -141 498 -143Q514 -143 514 -154ZM572 -164Q570 -175 554 -173Q538 -170 540.0 -158.0Q542 -146 558.0 -150.0Q574 -154 572 -164Z"/></svg></a>
+				<a href="https://www.linkedin.com/in/duo-chai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 -1536 1536 1792" style="height:1em;width:0.8571em" aria-hidden="true"><path fill="currentColor" d="M349 -911V80H19V-911ZM370 -1217Q371 -1144 319.5 -1095.0Q268 -1046 184 -1046H182Q100 -1046 50.0 -1095.0Q0 -1144 0 -1217Q0 -1291 51.5 -1339.5Q103 -1388 186.0 -1388.0Q269 -1388 319.0 -1339.5Q369 -1291 370 -1217ZM1536 -488V80H1207V-450Q1207 -555 1166.5 -614.5Q1126 -674 1040 -674Q977 -674 934.5 -639.5Q892 -605 871 -554Q860 -524 860 -473V80H531Q533 -319 533.0 -567.0Q533 -815 532 -863L531 -911H860V-767H858Q878 -799 899.0 -823.0Q920 -847 955.5 -875.0Q991 -903 1042.5 -918.5Q1094 -934 1157 -934Q1328 -934 1432.0 -820.5Q1536 -707 1536 -488Z"/></svg></a>
+				<a href="https://scholar.google.com/citations?user=5mrPuvIAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 -1744 2048 2048" style="height:1em;width:1.0000em" aria-hidden="true"><path fill="currentColor" d="M1624 -1414V-1539L1714 -1609H737L146 -1096H538Q537 -1089 537.0 -1082.0Q537 -1075 537 -1067Q537 -996 561.5 -937.0Q586 -878 636 -830Q685 -783 746.0 -759.5Q807 -736 880 -736Q897 -736 913.5 -737.0Q930 -738 946 -741Q936 -718 931.0 -697.5Q926 -677 926 -658Q926 -624 941.5 -588.0Q957 -552 987 -513Q920 -508 862 -500Q803 -492 754.0 -480.0Q705 -468 664 -452Q624 -436 592 -416Q556 -394 527.0 -366.0Q498 -338 476 -304Q454 -270 443.0 -233.5Q432 -197 432 -158Q432 -125 439.0 -95.0Q446 -65 461 -39Q475 -12 493.5 9.5Q512 31 535 48Q558 65 584.5 79.0Q611 93 641 105Q671 116 701.0 124.5Q731 133 761 137Q790 142 819.5 144.0Q849 146 878 146Q924 146 970.5 140.0Q1017 134 1063 123Q1110 111 1153.5 93.0Q1197 75 1238 52Q1279 28 1312.0 -3.5Q1345 -35 1370 -75Q1395 -115 1408.0 -160.0Q1421 -205 1421 -255Q1421 -293 1413.0 -327.0Q1405 -361 1390 -393Q1375 -424 1356.0 -449.5Q1337 -475 1315 -495Q1292 -515 1270.0 -533.0Q1248 -551 1226 -568Q1203 -584 1184.5 -601.0Q1166 -618 1150 -635Q1135 -653 1127.5 -670.0Q1120 -687 1120 -704Q1120 -721 1125.5 -737.0Q1131 -753 1143 -769Q1155 -785 1169.5 -800.0Q1184 -815 1201 -830Q1218 -845 1235.0 -861.0Q1252 -877 1269 -895Q1286 -912 1300.0 -935.0Q1314 -958 1326 -986Q1338 -1014 1344.0 -1046.0Q1350 -1078 1350 -1113Q1350 -1159 1341.5 -1197.0Q1333 -1235 1316 -1265Q1314 -1269 1311.5 -1272.0Q1309 -1275 1307 -1279L1567 -1492V-1414Q1542 -1411 1539.5 -1397.5Q1537 -1384 1537 -1366V-777Q1537 -757 1551.5 -742.5Q1566 -728 1586 -728H1605Q1625 -728 1639.5 -742.5Q1654 -757 1654 -777V-1366Q1654 -1384 1651.5 -1397.5Q1649 -1411 1624 -1414ZM1133 -397Q1137 -394 1146.0 -387.5Q1155 -381 1169 -369Q1183 -358 1192.0 -349.5Q1201 -341 1206 -336Q1211 -330 1218.5 -321.5Q1226 -313 1236 -301Q1245 -290 1251.5 -279.5Q1258 -269 1262 -261Q1265 -253 1268.5 -242.5Q1272 -232 1276 -220Q1279 -208 1280.5 -196.0Q1282 -184 1282 -172Q1282 -114 1259.5 -70.5Q1237 -27 1193 1Q1148 29 1094.0 43.0Q1040 57 978 57Q947 57 916.0 53.5Q885 50 854 43Q824 35 795.0 24.0Q766 13 738 -1Q711 -16 688.5 -36.5Q666 -57 649 -83Q632 -109 623.5 -139.0Q615 -169 615 -203Q615 -238 624.5 -269.0Q634 -300 654 -326Q673 -352 698.0 -371.5Q723 -391 754 -405Q786 -418 817.5 -428.0Q849 -438 880 -443Q912 -449 944.5 -452.0Q977 -455 1010 -455Q1026 -455 1038.0 -454.0Q1050 -453 1058 -452Q1060 -451 1068.5 -444.5Q1077 -438 1093 -426Q1109 -414 1119.5 -407.0Q1130 -400 1133 -397ZM1118 -857Q1093 -826 1057.5 -811.0Q1022 -796 977 -796Q936 -796 900.0 -812.5Q864 -829 834 -862Q803 -894 781.0 -931.0Q759 -968 745 -1010Q732 -1051 725.0 -1092.0Q718 -1133 718 -1173Q718 -1220 730.5 -1260.0Q743 -1300 767 -1333Q792 -1366 827.5 -1382.5Q863 -1399 909 -1399Q950 -1399 985.5 -1381.5Q1021 -1364 1053 -1330Q1084 -1295 1106.0 -1256.0Q1128 -1217 1142 -1174Q1155 -1131 1162.0 -1090.0Q1169 -1049 1169 -1010Q1169 -964 1156.0 -925.5Q1143 -887 1118 -857Z"/></svg></a>
+				<a href="mailto:me@gladuo.com" aria-label="Email" title="Email"><svg viewBox="0 -1536 1792 1792" style="height:1em;width:1.0000em" aria-hidden="true"><path fill="currentColor" d="M1792 -826V-32Q1792 34 1745.0 81.0Q1698 128 1632 128H160Q94 128 47.0 81.0Q0 34 0 -32V-826Q44 -777 101 -739Q463 -493 598 -394Q655 -352 690.5 -328.5Q726 -305 785.0 -280.5Q844 -256 895 -256H896H897Q948 -256 1007.0 -280.5Q1066 -305 1101.5 -328.5Q1137 -352 1194 -394Q1364 -517 1692 -739Q1749 -778 1792 -826ZM1792 -1120Q1792 -1041 1743.0 -969.0Q1694 -897 1621 -846Q1245 -585 1153 -521Q1143 -514 1110.5 -490.5Q1078 -467 1056.5 -452.5Q1035 -438 1004.5 -420.0Q974 -402 947.0 -393.0Q920 -384 897 -384H896H895Q872 -384 845.0 -393.0Q818 -402 787.5 -420.0Q757 -438 735.5 -452.5Q714 -467 681.5 -490.5Q649 -514 639 -521Q548 -585 377.0 -703.5Q206 -822 172 -846Q110 -888 55.0 -961.5Q0 -1035 0 -1098Q0 -1176 41.5 -1228.0Q83 -1280 160 -1280H1632Q1697 -1280 1744.5 -1233.0Q1792 -1186 1792 -1120Z"/></svg></a>
+			</div>
+			<a class="resume" id="resume" href="#" hidden>Resume</a>
+		</aside>
+	</div>
+
+	<footer>
+		<span>Last updated: December 2026</span>
+		<button id="lucky">I'm Feeling Lucky</button>
+	</footer>
+</div>
+
+<script>
+(function () {
+	/* Resume: set RESUME_URL to a PDF or page URL to show the button.
+	   Leave it empty and the button stays out of the page entirely. */
+	var RESUME_URL = '';
+
+	var resume = document.getElementById('resume');
+	if (RESUME_URL) {
+		resume.href = RESUME_URL;
+		resume.target = '_blank';
+		resume.rel = 'noopener';
+		resume.hidden = false;
+	} else {
+		resume.remove();
+	}
+
+	var items = [].slice.call(document.querySelectorAll('#results li'));
+	var q = document.getElementById('q');
+	var count = document.getElementById('count');
+	var empty = document.getElementById('empty');
+	var aio = document.getElementById('aio');
+	var aiotext = document.getElementById('aiotext');
+	var cites = document.getElementById('cites');
+	var sugg = document.getElementById('sugg');
+	var related = document.getElementById('related');
+	var tab = 'all';
+	var timer = null;
+	var sel = -1;
+	var cur = [];
+
+	var OVERVIEW = {
+		'default': 'Chai Duo is a <i>Senior Algorithm Engineer at Tencent</i>, where he works on AI search for Yuanbao. Before that he spent three and a half years on web search at Baidu, and earlier built the first version of 360 Translator.',
+		tencent: 'At Tencent, Chai Duo works on <i>AI search for Yuanbao</i> — large language models, search agents and retrieval.',
+		baidu: 'At Baidu he worked on <i>web search</i> from October 2020 to February 2024, focused on the Top 1 result.',
+		shannon: 'At Shannon.AI, from February 2018 to October 2020, he worked with <a href="https://cs.stanford.edu/~bdlijiwei/" target="_blank" rel="noopener">Dr. Jiwei Li</a> on <i>search and knowledge-base question answering</i>.',
+		s360: 'At 360 Search Lab he worked on machine translation and <i>built the first version of 360 Translator</i> on his own.',
+		ustb: 'He studied at <i>USTB</i>, where he was a research assistant at MICL and a member of LETTers, the ACM-ICPC team.',
+		cappella: 'Off duty he listens to <i>a cappella</i> — and would love to hear about a good show.',
+		research: 'Research interests: <i>Large Language Models, Information Retrieval and Search Agents</i>. Three papers: <i>entity-relation extraction as multi-turn QA</i> (ACL 2019), <i>InnoHAR</i> for human activity recognition (IEEE Access 2019), and <i>description-based text classification</i> (ICML 2020).'
+	};
+
+	// What the overview says when a tab is selected and no query narrows it down.
+	var TAB_OVERVIEW = {
+		work: 'More than nine years in search: <i>Tencent</i> on AI search for Yuanbao, <i>Baidu</i> on the Top 1 web result, <i>Shannon.AI</i> on search and KBQA with Dr. Jiwei Li, and <i>360 Search Lab</i> on machine translation.',
+		edu: 'He read computer science at <i>USTB</i> in Beijing, where he was a research assistant at MICL and a member of LETTers, the ACM-ICPC team.',
+		research: 'Research interests: <i>Large Language Models, Information Retrieval and Search Agents</i>. Three papers: <i>entity-relation extraction as multi-turn QA</i> (ACL 2019), <i>InnoHAR</i> for human activity recognition (IEEE Access 2019), and <i>description-based text classification</i> (ICML 2020).',
+		'else': 'Away from work: <i>a cappella</i> — and a standing request for a good show.'
+	};
+
+	var SUGGESTIONS = [
+		{ q: 'ai search', tail: 'Tencent' },
+		{ q: 'top 1 result', tail: 'Baidu' },
+		{ q: 'kbqa', tail: 'Shannon.AI' },
+		{ q: '360 translator', tail: '360 Search' },
+		{ q: 'icpc', tail: 'USTB' },
+		{ q: 'a cappella', tail: 'off duty' },
+		{ q: 'yuanbao', tail: 'Tencent' },
+		{ q: 'llm', tail: 'Tencent' },
+		{ q: 'paper', tail: '3 papers' },
+		{ q: 'acl', tail: 'ACL 2019' },
+		{ q: 'icml', tail: 'ICML 2020' }
+	];
+
+	function pickOverview(t) {
+		// a query that names a topic wins; otherwise the tab decides; otherwise the default
+		if (!t || t === 'chai duo') return TAB_OVERVIEW[tab] || OVERVIEW['default'];
+		if (t.indexOf('tencent') > -1 || t.indexOf('yuanbao') > -1 || t.indexOf('元宝') > -1 || t.indexOf('腾讯') > -1 || t.indexOf('ai search') > -1) return OVERVIEW.tencent;
+		if (t.indexOf('baidu') > -1 || t.indexOf('百度') > -1 || t.indexOf('top 1') > -1) return OVERVIEW.baidu;
+		if (t.indexOf('paper') > -1 || t.indexOf('publication') > -1 || t.indexOf('research') > -1 || t.indexOf('acl') > -1 || t.indexOf('icml') > -1) return OVERVIEW.research;
+		if (t.indexOf('shannon') > -1 || t.indexOf('kbqa') > -1 || t.indexOf('knowledge') > -1 || t.indexOf('jiwei') > -1 || t.indexOf('finance') > -1) return OVERVIEW.shannon;
+		if (t.indexOf('360') > -1 || t.indexOf('translat') > -1 || t.indexOf('fanyi') > -1) return OVERVIEW.s360;
+		if (t.indexOf('ustb') > -1 || t.indexOf('icpc') > -1 || t.indexOf('micl') > -1 || t.indexOf('北科') > -1 || t.indexOf('university') > -1) return OVERVIEW.ustb;
+		if (t.indexOf('cappella') > -1 || t.indexOf('music') > -1 || t.indexOf('sing') > -1) return OVERVIEW.cappella;
+		return null;
+	}
+
+	function stream(html) {
+		clearInterval(timer);
+		aio.classList.remove('done');
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			aiotext.innerHTML = html;
+			aio.classList.add('done');
+			return;
+		}
+		var tokens = html.match(/<[^>]+>|[^<]/g) || [];
+		var i = 0, buf = '';
+		aiotext.innerHTML = '<span class="caret"></span>';
+		timer = setInterval(function () {
+			for (var n = 0; n < 2 && i < tokens.length; n++) buf += tokens[i++];
+			aiotext.innerHTML = buf + '<span class="caret"></span>';
+			if (i >= tokens.length) { clearInterval(timer); aio.classList.add('done'); }
+		}, 16);
+	}
+
+	function esc(s) {
+		return s.split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
+	}
+
+	function markRaw(raw, t) {
+		var lo = raw.toLowerCase();
+		var out = '';
+		var i = 0;
+		var k = lo.indexOf(t, i);
+		while (k !== -1) {
+			out += esc(raw.slice(i, k)) + '<mark>' + esc(raw.slice(k, k + t.length)) + '</mark>';
+			i = k + t.length;
+			k = lo.indexOf(t, i);
+		}
+		return out + esc(raw.slice(i));
+	}
+
+	// Highlight matches by walking text nodes, so links inside a snippet survive.
+	function paint(sn, t) {
+		if (sn.dataset.raw === undefined) sn.dataset.raw = sn.innerHTML;
+		sn.innerHTML = sn.dataset.raw;
+		if (!t) return;
+		var walker = document.createTreeWalker(sn, NodeFilter.SHOW_TEXT);
+		var nodes = [];
+		while (walker.nextNode()) nodes.push(walker.currentNode);
+		nodes.forEach(function (node) {
+			var text = node.nodeValue;
+			var lo = text.toLowerCase();
+			var idx = lo.indexOf(t);
+			if (idx === -1) return;
+			var frag = document.createDocumentFragment();
+			var last = 0;
+			while (idx !== -1) {
+				if (idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+				var m = document.createElement('mark');
+				m.textContent = text.slice(idx, idx + t.length);
+				frag.appendChild(m);
+				last = idx + t.length;
+				idx = lo.indexOf(t, last);
+			}
+			if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+			node.parentNode.replaceChild(frag, node);
+		});
+	}
+
+	var ICON_SEARCH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+	var ICON_ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+
+	// How many results a query would return. whichTab lets us ask about a tab
+	// other than the active one.
+	function countFor(t, whichTab) {
+		var n = 0;
+		items.forEach(function (li) {
+			if (whichTab !== 'all' && li.dataset.tab !== whichTab) return;
+			var hay = (li.textContent + ' ' + li.dataset.keys).toLowerCase();
+			if (!t || hay.indexOf(t) !== -1) n++;
+		});
+		return n;
+	}
+
+	// Only offer queries that return something in the tab you are looking at,
+	// so a suggestion can never land on an empty result page.
+	function liveSuggestions() {
+		return SUGGESTIONS.filter(function (s) { return countFor(s.q, tab) > 0; });
+	}
+
+	function setTab(name) {
+		tab = name;
+		[].forEach.call(document.querySelectorAll('.tabs button'), function (x) {
+			x.setAttribute('aria-pressed', String(x.dataset.tab === name));
+		});
+	}
+
+	// Apply a query; if the current tab would hide every hit, fall back to All.
+	function applyQuery(t) {
+		if (countFor(t, tab) === 0 && countFor(t, 'all') > 0) setTab('all');
+		q.value = t;
+		render();
+	}
+
+	function openSugg() {
+		var t = q.value.trim().toLowerCase();
+		if (t === 'chai duo') t = '';
+		cur = liveSuggestions().filter(function (s) {
+			return !t || s.q.indexOf(t) !== -1 || s.tail.toLowerCase().indexOf(t) !== -1;
+		}).slice(0, 6);
+		sel = -1;
+		if (!cur.length) { closeSugg(); return; }
+		sugg.innerHTML = cur.map(function (s, i) {
+			var label = t ? markRaw(s.q, t) : esc(s.q);
+			return '<li role="option" id="sg' + i + '" aria-selected="false" data-i="' + i + '">' +
+					'<span class="ico">' + ICON_SEARCH + '</span>' +
+					'<span>' + label + '</span>' +
+					'<span class="tail">' + esc(s.tail) + '</span>' +
+				'</li>';
+		}).join('');
+		sugg.classList.add('open');
+		q.setAttribute('aria-expanded', 'true');
+	}
+
+	function closeSugg() {
+		sugg.classList.remove('open');
+		sugg.innerHTML = '';
+		cur = [];
+		sel = -1;
+		q.setAttribute('aria-expanded', 'false');
+		q.setAttribute('aria-activedescendant', '');
+	}
+
+	function markSel() {
+		[].forEach.call(sugg.querySelectorAll('li'), function (li, i) {
+			li.setAttribute('aria-selected', String(i === sel));
+		});
+		q.setAttribute('aria-activedescendant', sel > -1 ? 'sg' + sel : '');
+	}
+
+	function applySugg(i) {
+		if (!cur[i]) return;
+		closeSugg();
+		applyQuery(cur[i].q);
+	}
+
+	sugg.addEventListener('click', function (e) {
+		var li = e.target.closest('li[data-i]');
+		if (li) applySugg(Number(li.dataset.i));
+	});
+	// keep the highlight under the pointer in sync with the keyboard selection
+	sugg.addEventListener('mousemove', function (e) {
+		var li = e.target.closest('li[data-i]');
+		if (!li) return;
+		var i = Number(li.dataset.i);
+		if (i !== sel) { sel = i; markSel(); }
+	});
+
+	q.addEventListener('focus', openSugg);
+	q.addEventListener('input', function () { render(); openSugg(); });
+	q.addEventListener('keydown', function (e) {
+		if (e.key === 'ArrowDown' && sugg.classList.contains('open')) {
+			e.preventDefault();
+			sel = (sel + 1) % cur.length;
+			markSel();
+		} else if (e.key === 'ArrowUp' && sugg.classList.contains('open')) {
+			e.preventDefault();
+			sel = (sel - 1 + cur.length) % cur.length;
+			markSel();
+		} else if (e.key === 'Enter' && sel > -1) {
+			e.preventDefault();
+			applySugg(sel);
+		} else if (e.key === 'Escape') {
+			if (sugg.classList.contains('open')) closeSugg();
+			else { q.value = ''; render(); }
+		}
+	});
+	document.addEventListener('click', function (e) {
+		if (!e.target.closest('.search')) closeSugg();
+	});
+
+	function render() {
+		var t = q.value.trim().toLowerCase();
+		var active = t && t !== 'chai duo';
+		var shown = [];
+		items.forEach(function (li, idx) {
+			var hay = (li.textContent + ' ' + li.dataset.keys).toLowerCase();
+			var ok = (tab === 'all' || li.dataset.tab === tab) && (!active || hay.indexOf(t) !== -1);
+			li.hidden = !ok;
+			if (ok) shown.push(li);
+			li.dataset.cite = 'r' + idx;
+			var sn = li.querySelector('.r-snippet');
+			paint(sn, active ? t : '');
+		});
+
+		var n = shown.length;
+		count.textContent = n + (n === 1 ? ' result' : ' results') + ' (0.02 seconds)';
+
+		empty.hidden = n > 0;
+		if (!n) {
+			var tries = liveSuggestions().slice(0, 4);
+			empty.innerHTML = 'No results for <b>' + esc(q.value.trim()) + '</b>.' +
+				(tries.length
+					? ' Try ' + tries.map(function (s) {
+						return '<a href="#" data-q="' + esc(s.q) + '"><b>' + esc(s.q) + '</b></a>';
+					}).join(', ') + '.'
+					: '');
+		}
+
+		// No results means no overview, whatever the query or tab says.
+		// Otherwise: a topic match wins, then the tab, then a plain count.
+		var ov = n ? (pickOverview(t) || (active ? null : TAB_OVERVIEW[tab])) : null;
+		if (ov) { aio.hidden = false; stream(ov); }
+		else if (n) { aio.hidden = false; stream(esc(q.value.trim()) + ' — ' + n + (n === 1 ? ' result' : ' results') + ' on this page.'); }
+		else { aio.hidden = true; }
+
+		cites.innerHTML = shown.slice(0, 4).map(function (li, i) {
+			var title = li.querySelector('.r-title').textContent.split(' — ')[0];
+			return '<a href="#' + li.dataset.cite + '" data-target="' + li.dataset.cite + '">' + (i + 1) + ' · ' + esc(title) + '</a>';
+		}).join('');
+
+		var u = new URL(location.href);
+		if (active) u.searchParams.set('q', q.value.trim());
+		else u.searchParams.delete('q');
+		if (tab !== 'all') u.searchParams.set('tab', tab);
+		else u.searchParams.delete('tab');
+		history.replaceState(null, '', u);
+		renderRelated();
+	}
+
+	cites.addEventListener('click', function (e) {
+		var a = e.target.closest('a[data-target]');
+		if (!a) return;
+		e.preventDefault();
+		var li = document.querySelector('[data-cite="' + a.dataset.target + '"]');
+		if (!li) return;
+		li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		li.classList.remove('flash');
+		void li.offsetWidth;
+		li.classList.add('flash');
+	});
+
+	empty.addEventListener('click', function (e) {
+		var a = e.target.closest('a[data-q]');
+		if (!a) return;
+		e.preventDefault();
+		applyQuery(a.dataset.q);
+	});
+
+	[].forEach.call(document.querySelectorAll('.tabs button'), function (b) {
+		b.addEventListener('click', function () {
+			setTab(b.dataset.tab);
+			render();
+		});
+	});
+
+	function renderRelated() {
+		var t = q.value.trim().toLowerCase();
+		var list = liveSuggestions().filter(function (s) { return s.q !== t; }).slice(0, 6);
+		related.parentElement.hidden = list.length === 0;
+		related.innerHTML = list.map(function (s) {
+			var label = esc(s.q);
+			return '<li><button type="button" data-q="' + esc(s.q) + '">' +
+				'<span class="ico">' + ICON_SEARCH + '</span>' + label +
+				'<span class="ico" style="margin-left:auto">' + ICON_ARROW + '</span></button></li>';
+		}).join('');
+	}
+	renderRelated();
+	related.addEventListener('click', function (e) {
+		var b = e.target.closest('button[data-q]');
+		if (!b) return;
+		applyQuery(b.dataset.q);
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+
+	document.getElementById('lucky').addEventListener('click', function () {
+		var pool = items.filter(function (li) { return !li.hidden; });
+		if (!pool.length) return;
+		var li = pool[Math.floor(Math.random() * pool.length)];
+		li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		li.classList.remove('flash');
+		void li.offsetWidth;
+		li.classList.add('flash');
+	});
+
+	document.addEventListener('keydown', function (e) {
+		if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
+	});
+
+	var params = new URLSearchParams(location.search);
+	if (params.get('tab')) {
+		tab = params.get('tab');
+		[].forEach.call(document.querySelectorAll('.tabs button'), function (x) {
+			x.setAttribute('aria-pressed', String(x.dataset.tab === tab));
+		});
+	}
+	if (params.get('q')) q.value = params.get('q');
+
+	render();
+})();
+</script>
+
+<dialog id="wechat" aria-label="WeChat QR code">
+	<img src="../assets/img/wechat.jpeg" alt="WeChat QR code" width="805" height="1280" />
+	<p>Click anywhere to close</p>
+</dialog>
+
+<script>
+// WeChat: show the QR in a dialog instead of navigating to a page that holds
+// nothing but the image. Without JS the link still opens the image.
+(function () {
+	var link = document.getElementById('wechat-link');
+	var dlg = document.getElementById('wechat');
+	if (!link || !dlg || !dlg.showModal) return;
+	link.addEventListener('click', function (e) {
+		e.preventDefault();
+		dlg.showModal();
+	});
+	dlg.addEventListener('click', function () { dlg.close(); });
+})();
+</script>
+</body>
+</html>

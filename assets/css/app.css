@@ -164,17 +164,38 @@ html {
 	font-weight: 300;
 }
 
-/* --- Nav (original: inline anchors, padding 0 1rem) --- */
+/* --- Nav (original: inline anchors, padding 0 1rem) ---
+   Now a flex row centred on the column: four items are wider than the
+   15rem name above them, and flex keeps the overflow symmetric instead
+   of letting the last item run off to the right. --- */
+.nav {
+	display: flex;
+	justify-content: center;
+	width: 15rem; /* same box as .name and .headshot, so they share a centre line */
+}
+
 .nav-item {
 	padding: 0 1rem;
 	color: rgba(0, 0, 0, 0.4);
 	text-transform: uppercase;
+	white-space: nowrap;
 	transition: color 0.1s ease;
 }
 
 .nav-item:hover {
 	color: var(--text);
 	text-decoration: none;
+}
+
+/* the chevron on More: same colour as the label, nudges right on hover */
+.nav-item .chev {
+	margin-left: 0.3rem;
+	vertical-align: -0.06em;
+	transition: transform 0.15s ease;
+}
+
+.nav-item:hover .chev {
+	transform: translateX(2px);
 }
 
 /* ============================================================
@@ -228,6 +249,39 @@ html {
 .button:active {
 	box-shadow: 0 0 0 1px #82299f inset;
 	color: #82299f;
+}
+
+/* ============================================================
+   WeChat QR dialog — opened from the social row
+   ============================================================ */
+
+dialog#wechat {
+	border: 0;
+	border-radius: 10px;
+	padding: 0;
+	max-width: min(88vw, 300px);
+	background: #fff;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+	cursor: pointer;
+}
+
+dialog#wechat::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+dialog#wechat img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px 10px 0 0;
+}
+
+dialog#wechat p {
+	margin: 0;
+	padding: 10px 14px 13px;
+	font-size: 0.8rem;
+	color: rgba(0, 0, 0, 0.55);
+	text-align: center;
 }
 
 /* ============================================================
@@ -298,6 +352,10 @@ html {
 	}
 
 	.name {
+		width: 100%;
+	}
+
+	.nav {
 		width: 100%;
 	}
 
