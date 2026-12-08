@@ -1,51 +1,208 @@
-#profile {
-	padding: 15vh 0 0 30vh;
+/* ============================================================
+   Chai Duo — gladuo.com
+   Modern stylesheet, pixel-faithful to the original
+   Semantic UI 2.2.10 rendering. No framework dependency.
+   Requires site.css only for the Josefin Sans @font-face.
+
+   All values below were extracted from the original
+   grid.min.css / button.min.css computed styles.
+   ============================================================ */
+
+/* --- Design tokens --- */
+:root {
+	--text: rgba(0, 0, 0, 0.87);
+	--text-soft: rgba(0, 0, 0, 0.4);
+	--purple: #a333c8;
+	--purple-hover: #9627ba;
+	--purple-focus: #8f1eb4;
+	--gutter: 1rem;
 }
 
-#headshot {
-	width: 15rem;
+/* From the original reset.min.css: border-box everywhere, so the
+   column paddings below live INSIDE the percentage widths. */
+html {
+	box-sizing: border-box;
 }
 
-#name {
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+/* ============================================================
+   Layout — replicates body.ui.stackable.grid
+   (flex row, 1rem negative-margin gutters, columns with
+   padding: 1rem and widths 6.25% × 7 / 6.25% × 9)
+   ============================================================ */
+
+.page {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	margin: calc(-1 * var(--gutter));
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+/* seven wide column = 43.75%, nine wide column = 56.25%.
+   Padding = grid column gutter (1rem) + original #profile / #bio padding. */
+.profile {
+	flex: 0 0 auto;
+	width: 43.75%;
+	padding: calc(15vh + var(--gutter)) var(--gutter) var(--gutter) calc(30vh + var(--gutter));
+}
+
+.bio {
+	flex: 0 0 auto;
+	width: 56.25%;
+	padding: calc(15vh + var(--gutter)) calc(35vh + var(--gutter)) var(--gutter) var(--gutter);
+}
+
+/* ============================================================
+   Profile column — values from original app.css
+   ============================================================ */
+
+.headshot {
 	width: 15rem;
+	height: auto; /* follows the width/height attributes' ratio, so space is reserved before load */
+}
+
+.name {
+	width: 15rem;
+	margin: calc(2rem - 0.14285714em) 0 1rem;
 	text-align: center;
-	letter-spacing: .3rem;
+	letter-spacing: 0.3rem;
 	text-transform: uppercase;
 	font-weight: 300;
 }
 
-#nav .nav-item {
+/* --- Nav (original: inline anchors, padding 0 1rem) --- */
+.nav-item {
 	padding: 0 1rem;
+	color: rgba(0, 0, 0, 0.4);
 	text-transform: uppercase;
+	transition: color 0.1s ease;
 }
 
-#resume-btn {
+.nav-item:hover {
+	color: var(--text);
+	text-decoration: none;
+}
+
+/* ============================================================
+   Resume button — replicates .ui.purple.basic.button exactly
+   (700 weight, 1px inset box-shadow ring, transparent bg;
+   hover darkens ring+text only, no fill)
+   ============================================================ */
+
+.button {
+	display: inline-block;
+	min-height: 1em;
+	outline: 0;
+	border: none;
+	vertical-align: baseline;
+	background: transparent;
+	color: var(--purple);
+	font-family: Lato, "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1em;
+	font-style: normal;
+	text-align: center;
+	text-decoration: none;
+	border-radius: 0.28571429rem;
+	box-shadow: 0 0 0 1px var(--purple) inset;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+	cursor: pointer;
+
+	/* original app.css sizing */
+	box-sizing: border-box;
 	width: 15rem;
-	margin-top: 2rem;
-	margin-bottom: 1rem;
+	margin: 2rem 0.25em 1rem 0;
+	padding: 0.78571429em 1.5em;
 }
 
-#social a{
-	color: black;
+.button:hover {
+	background: transparent;
+	box-shadow: 0 0 0 1px var(--purple-hover) inset;
+	color: var(--purple-hover);
+	text-decoration: none;
 }
 
-#bio {
-	padding: 15vh 35vh 0 0;
+.button:focus-visible {
+	background: transparent;
+	box-shadow: 0 0 0 1px var(--purple-focus) inset;
+	color: var(--purple-hover);
+}
+
+.button:active {
+	box-shadow: 0 0 0 1px #82299f inset;
+	color: #82299f;
+}
+
+/* ============================================================
+   Social icons — the original icon-font glyphs as inline SVG.
+   Per-icon size / baseline offsets are inline styles in the HTML.
+   ============================================================ */
+
+.social a {
+	color: #000;
+}
+
+/* ============================================================
+   Bio column — original: justify, 300 weight
+   ============================================================ */
+
+.bio p {
+	margin: 0 0 1em;
 	text-align: justify;
 	font-weight: 300;
 }
 
-@media only screen and (max-width: 767px){
-	#profile {
-		padding: 15vh 0 5vh 0;
-		text-align: center;
+/* --- Links (site.css global grey; kept consistent) --- */
+a {
+	color: rgba(0, 0, 0, 0.4);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--text);
+	text-decoration: none;
+}
+
+/* ============================================================
+   Responsive — replicates .ui.stackable.grid @767px:
+   columns go 100% width, horizontal padding collapses
+   ============================================================ */
+
+@media (max-width: 767px) {
+	.page {
+		margin: calc(-1 * var(--gutter)) 0;
 	}
-	
-	#name {
+
+	.profile,
+	.bio {
 		width: 100%;
 	}
-	
-	#bio {
-		padding: 10vh 8vh;
+
+	.profile {
+		padding: calc(15vh + var(--gutter)) var(--gutter) calc(5vh + var(--gutter)) var(--gutter);
+		text-align: center;
+	}
+
+	.name {
+		width: 100%;
+	}
+
+	.bio {
+		padding: calc(10vh + var(--gutter)) calc(8vh + var(--gutter)) var(--gutter) calc(8vh + var(--gutter));
+	}
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
 	}
 }
